@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f6bfd5">
+<title>Feliz cumpleaños, Cami ♡</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&family=Sacramento&display=swap');
+:root{--pink:#f4b7d0;--pink2:#ffe8f1;--rose:#c66b91;--deep:#934667;--ink:#70485b;--paper:#fffafd;--gold:#d6ad79;--lace:#f1c4d7}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:'DM Sans',sans-serif;background:radial-gradient(ellipse at 15% 12%,#fff 0 3%,transparent 28%),radial-gradient(ellipse at 90% 85%,#fbd4e4 0 5%,transparent 30%),linear-gradient(135deg,#f8c8dc,#fff0f6 48%,#f4b9d1);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.28;background-image:radial-gradient(#fff 1.2px,transparent 1.2px);background-size:21px 21px;z-index:0}
+body:after{content:"";position:fixed;inset:10px;border:1px solid #fff9;border-radius:20px;pointer-events:none;z-index:10}
+.floaties{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:2}
+.float{position:absolute;animation:drift var(--t,8s) ease-in-out infinite;animation-delay:var(--d,0s);filter:drop-shadow(0 4px 5px #b45a8230);opacity:.86}
+@keyframes drift{0%,100%{transform:translate3d(0,0,0) rotate(-9deg)}50%{transform:translate3d(12px,-24px,0) rotate(12deg)}}
+@keyframes twinkle{0%,100%{opacity:.25;transform:scale(.65) rotate(0)}50%{opacity:1;transform:scale(1.2) rotate(35deg)}}
+@keyframes shimmer{0%{background-position:-200% 0}100%{background-position:200% 0}}
+@keyframes popIn{0%{opacity:0;transform:scale(.75) translateY(16px)}100%{opacity:1;transform:scale(1) translateY(0)}}
+@keyframes openBook{0%{transform:rotateY(0)}100%{transform:rotateY(-112deg)}}
+.spark{font-size:20px;color:#fff8d9;text-shadow:0 0 10px #fff,0 0 18px #eaa2c0;animation:twinkle 2.4s ease-in-out infinite}
+.scene{position:relative;z-index:3;min-height:100vh;display:grid;place-items:center;padding:35px 15px}
+.book-wrap{width:min(1000px,97vw);perspective:1800px}
+.book{position:relative;min-height:690px;filter:drop-shadow(0 26px 34px #93466730);transform-style:preserve-3d}
+.book-pages{position:relative;min-height:690px;border-radius:18px 28px 28px 18px;background:linear-gradient(90deg,#efd1df 0,#fffafd 3%,#fffafd 97%,#efd1df 100%);box-shadow:inset 13px 0 22px #a75e7b18;overflow:hidden}
+.book-pages:before{content:"";position:absolute;top:0;bottom:0;left:42px;width:1px;background:#f0d6e2}
+.page{position:absolute;inset:0;padding:62px 78px 86px 92px;opacity:0;transform:rotateY(-7deg) translateX(20px);transform-origin:left center;transition:opacity .4s,transform .5s;pointer-events:none;overflow:auto}
+.page.active{opacity:1;transform:rotateY(0) translateX(0);pointer-events:auto}
+.page:before{content:"";position:absolute;inset:13px 14px 13px 15px;border:1px solid #e8bfd0;border-radius:9px;pointer-events:none}
+.page:after{content:"";position:absolute;inset:20px 21px 20px 22px;border:1px dashed #e9c9d7;border-radius:6px;pointer-events:none}
+.page p{position:relative;z-index:1;font-family:'Playfair Display',serif;font-size:clamp(15px,1.65vw,18px);line-height:1.82;margin:0 0 17px;color:#69485a}
+.page-number{position:absolute;z-index:2;bottom:28px;right:47px;font-size:12px;color:#b97896}
+.corner{position:absolute;z-index:2;color:#d49ab4;font-size:27px;line-height:1}
+.corner.tl{top:26px;left:29px}.corner.tr{top:26px;right:29px}.corner.bl{bottom:25px;left:29px}.corner.br{bottom:25px;right:29px}
+.photo-frame{position:relative;z-index:2;width:160px;min-height:150px;padding:9px;background:linear-gradient(145deg,#fff,#f8dce8);border:1px solid #d7ad83;box-shadow:0 7px 16px #8e4b6520, inset 0 0 0 3px #fff;transform:rotate(-2deg);margin:23px auto 18px}
+.photo-frame:before{content:"";position:absolute;inset:4px;border:1px solid #e6c49b;pointer-events:none}
+.photo-frame img{display:block;width:100%;height:135px;object-fit:cover;background:linear-gradient(135deg,#ffe9f2,#f5c5d9)}
+.photo-frame .photo-hint{display:block;text-align:center;font-size:10px;letter-spacing:1px;color:#a45d7d;padding:7px 2px 2px;text-transform:uppercase;font-weight:700}
+.page:nth-child(even) .photo-frame{transform:rotate(2deg)}
+.cover{position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;text-align:center;padding:30px;border:2px solid #d9b487;border-radius:18px 28px 28px 18px;background:linear-gradient(145deg,#f5b7d0,#fff0f6 48%,#f1a9c8);box-shadow:inset 10px 0 20px #a85e7c30,inset -5px 0 12px #fff9;transform-origin:left center;transition:transform 1.45s cubic-bezier(.2,.75,.2,1),opacity .8s}
+.cover:before{content:"";position:absolute;inset:12px;border:2px solid #fff9;border-radius:13px;pointer-events:none}
+.cover:after{content:"";position:absolute;inset:20px;border:1px dashed #d99ab6;border-radius:9px;pointer-events:none}
+.cover.open{transform:rotateY(-112deg);opacity:0;pointer-events:none}
+.cover-inner{position:relative;z-index:1;width:min(680px,100%);animation:popIn 1s ease both}
+.cover-kicker{font-size:12px;letter-spacing:4px;text-transform:uppercase;color:#a85c7e;font-weight:700}
+.cover h1{font-family:'Playfair Display',serif;font-size:clamp(46px,8vw,86px);line-height:.98;color:#a34470;margin:14px 0 7px;text-shadow:2px 3px 0 #fff9}
+.cover-script{font-family:'Sacramento',cursive;font-size:clamp(30px,5vw,48px);color:#b85f88;margin:7px 0 18px}
+.cover-hero{width:clamp(150px,24vw,225px);height:clamp(150px,24vw,225px);margin:0 auto 12px;padding:9px;background:linear-gradient(145deg,#fff,#f9dce8);border:2px solid #d8b27e;box-shadow:0 9px 24px #a14e752b,inset 0 0 0 4px #fff;border-radius:48% 48% 44% 44%;position:relative;animation:floatHero 4s ease-in-out infinite}
+@keyframes floatHero{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-9px) rotate(2deg)}}
+.cover-hero:before{content:"✧  ♡  ✧";position:absolute;top:-20px;left:0;right:0;color:#fff;font-size:25px;text-shadow:0 0 8px #d47da4}
+.cover-hero img{width:100%;height:100%;object-fit:cover;border-radius:48% 48% 44% 44%;background:linear-gradient(135deg,#ffeaf3,#f5c5d9)}
+.cover-hero .photo-hint{position:absolute;left:12px;right:12px;bottom:20px;color:#a65a7c;background:#fffD;border-radius:20px;padding:5px;font-size:10px;letter-spacing:.5px}
+.open-btn,.nav-btn{border:1px solid #e5b9cc;cursor:pointer;border-radius:999px;padding:13px 25px;background:linear-gradient(180deg,#fff,#fff0f6);color:#a44972;font-weight:700;letter-spacing:.3px;box-shadow:0 5px 0 #d88eae,0 10px 18px #9d4f7222;transition:transform .2s,box-shadow .2s}
+.open-btn:hover,.nav-btn:hover{transform:translateY(-3px);box-shadow:0 8px 0 #d88eae,0 14px 22px #9d4f7222}
+.controls{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:25px}
+.progress{font-size:13px;color:#965875;font-weight:700;min-width:110px;text-align:center}
+.nav-btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.note{text-align:center;margin:16px 0 0;color:#925875;font-size:12px}
+.end-card{display:none;text-align:center;padding:70px 25px;position:relative;z-index:2}
+.end-card.show{display:block;animation:popIn .7s ease both}
+.end-card h2{font-family:'Sacramento',cursive;font-size:clamp(48px,8vw,70px);color:#b34f7d;margin:10px 0}
+.end-card p{font-family:'Playfair Display',serif;font-size:18px}
+.end-ornaments{font-size:45px;letter-spacing:8px}
+@media(max-width:650px){.book,.book-pages{min-height:78vh}.page{padding:53px 28px 80px 45px}.book-pages:before{left:22px}.page p{font-size:15px;line-height:1.72}.page:before{inset:9px}.page:after{inset:15px}.corner.tl{left:19px}.corner.tr{right:19px}.photo-frame{width:135px;min-height:130px}.photo-frame img{height:112px}.controls{gap:9px}.nav-btn{padding:11px 16px}.cover{padding:22px}.cover-hero{width:155px;height:155px}.cover h1{font-size:clamp(43px,12vw,64px)}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="floaties" aria-hidden="true">
+  <span class="float" style="left:5%;top:12%;--t:8s">🦋</span>
+  <span class="float" style="right:8%;top:15%;--t:9s;--d:-2s;font-size:28px">🍓</span>
+  <span class="float spark" style="left:13%;top:42%;--t:3s">✧</span>
+  <span class="float" style="right:12%;top:48%;--t:7s;--d:-3s">🎀</span>
+  <span class="float" style="left:8%;bottom:12%;--t:10s;font-size:27px">🌷</span>
+  <span class="float spark" style="right:8%;bottom:18%;--t:2.5s">✦</span>
+  <span class="float" style="left:24%;top:7%;--t:8s;--d:-4s">♡</span>
+  <span class="float" style="right:25%;bottom:7%;--t:9s;--d:-1s">🦋</span>
+  <span class="float" style="left:48%;top:3%;--t:7s;font-size:22px">✧</span>
+</div>
+<main class="scene">
+  <div class="book-wrap">
+    <div class="book">
+      <section class="book-pages" aria-label="Carta de cumpleaños en forma de libro">
+        <div id="pages"></div>
+        <div class="end-card" id="endCard">
+          <div class="end-ornaments">🎀 🍓 🦋</div>
+          <h2>Te quiero infinito</h2>
+          <p>En esta y en todas las vidas. ♡</p>
+          <div style="font-size:58px">🐰</div>
+        </div>
+      </section>
+      <section class="cover" id="cover">
+        <div class="cover-inner">
+          <div class="cover-kicker">una cartita hecha con amor</div>
+          <div class="cover-hero">
+            <!-- CAMBIA "my-melody-portada.gif" POR EL NOMBRE DE TU GIF O FOTO -->
+            <img src="my-melody-portada.gif" alt="My Melody" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+            <span class="photo-hint" style="display:none">Coloca aquí tu GIF de My Melody ♡</span>
+          </div>
+          <h1>Feliz cumpleaños<br>Cami</h1>
+          <div class="cover-script">Para mi personita favorita ♡</div>
+          <button class="open-btn" id="openBook">Abrir mi cartita ✨</button>
+          <div style="margin-top:20px;font-size:25px">🍓 ♡ 🦋 ♡ 🎀</div>
+        </div>
+      </section>
+    </div>
+    <div class="controls">
+      <button class="nav-btn" id="prev" disabled>← Anterior</button>
+      <span class="progress" id="progress">Portada</span>
+      <button class="nav-btn" id="next" disabled>Siguiente →</button>
+    </div>
+    <p class="note">Pasa las páginas despacito… esta cartita está hecha para ti ♡</p>
+  </div>
+</main>
+<script>
+const pagesData = [["Feliz cumpleaños, mi Nampi bonita. ❤️", "Holi, Nampi. Primero que nada, ¡feliz cumpleaños, hermanita! Espero y deseo con todo mi corazoncito que tengas una vida muy bonita, llena de amor, felicidad, experiencias nuevas y muchísimos motivos para sonreír. Sé que los cambios que estás viviendo a veces pueden ser difíciles y que crecer no siempre es sencillo, pero quiero que sepas que no estás sola. Mamá, papá y yo te amamos con todo nuestro corazón, y en esta y en mil vidas más vamos a amarte infinitamente."], ["Si volviera a nacer, ten por seguro que volvería a pedir una hermanita como tú. Desde el día en que me enteré de que mamá estaba embarazada, deseaba con todo mi corazón ser la mejor hermana para ti. Soñaba con cuidarte, jugar contigo, enseñarte cosas y verte crecer. Y aunque hubo momentos en los que no supe cómo hacerlo, quiero que sepas que siempre has sido una de las cosas más bonitas que me han pasado en la vida.", "Perdóname por todas las veces en las que no fui la hermana que merecías. Por enojarme contigo, por no aprovechar más el tiempo cuando estabas chiquita, por las veces que no jugué contigo y te hice sentir solita porque ya no sabía cómo jugar a las muñecas. Perdóname por cada ocasión en la que mi enojo o frustración me hicieron tratarte mal, por las veces que llegué a pegarte, por decirte que no quería verte, por llamarte tonta o fea y por cada palabra o acción que pudo hacerte sentir menos querida."], ["No sabes cuánto me gustaría regresar el tiempo para abrazarte más, jugar contigo, escucharte y hacerte sentir lo mucho que te quería. Me duele pensar que en algunas ocasiones pude haberte hecho sentir que eras una molestia cuando, en realidad, siempre fuiste mi niña bonita, mi primer bebé y una de las personas que más he amado en toda mi vida.", "También quiero que sepas que muchas veces confundí protegerte con ser demasiado dura contigo. Pensaba que tenía que tener un carácter fuerte para que nadie pudiera lastimarte, pero ahora entiendo que no necesitabas una hermana que te tratara con dureza para enseñarte a defenderte, sino una que te hiciera sentir segura, querida y protegida. No puedo cambiar lo que pasó, pero sí puedo aprender de ello y prometerte que, de ahora en adelante, voy a esforzarme por ser una mejor hermana para ti. Una con la que puedas hablar sin miedo, a la que puedas contarle tus problemas y con la que puedas ser tú misma sin sentirte juzgada."], ["Nampi, eres una niña increíble. Eres inteligente, talentosa, bonita, valiente y capaz de lograr muchísimas cosas. Nunca permitas que alguien te haga pensar lo contrario. No eres tonta, no eres fea, no eres menos que nadie. Eres una personita valiosísima y tienes muchísimas cualidades que quizá todavía no alcanzas a descubrir. No necesitas ser como nadie más para merecer amor, atención o cariño. Así como eres, eres suficiente."], ["Quiero que nunca olvides algo: jamás pienses que deberías estar muerta, que eres una carga o que estaríamos mejor sin ti. Nada podría estar más lejos de la realidad. Tu vida es importantísima, tu existencia hace una diferencia enorme en la nuestra y no tienes que hacer absolutamente nada para merecer estar aquí. No tienes que sacar buenas calificaciones, portarte siempre bien, hacer felices a los demás ni cumplir las expectativas de nadie para que te amemos. Te amamos por ser tú, simplemente por existir. Y si algún día llegas a sentirte tan triste que esos pensamientos vuelvan, por favor, háblanos. No tienes que cargar con algo así tú solita. Siempre vamos a querer escucharte y ayudarte.", "¿Sabes? Siempre voy a estar agradecida contigo porque, aunque quizá no te dabas cuenta, muchísimas veces fuiste mi impulso para seguir adelante. En momentos en los que sentía que ya no podía más, pensar en ti me daba fuerzas. Fuiste, eres y siempre serás una de mis razones más bonitas para seguir intentando. Jamás podría imaginar mi vida sin ti."], ["Fui muy feliz de crecer contigo, de verte aprender cosas nuevas, de escucharte hablar, de abrazarte cada que podía y de tenerte cerquita. Siempre voy a recordar con muchísimo amor todas esas etapas en las que eras mi pequeñita. ¿Sabías que tu primera palabra fue «Eve»? No tienes idea de lo feliz que me hizo escucharte decirlo. Son recuerdos que voy a guardar toda mi vida. Te extraño todos los días, mi amor chiquito. Extraño tenerte cerca, abrazarte, saber de tus días y poder acompañarte mientras creces. A veces me duele no estar ahí para ver cada cosita que haces, pero quiero que sepas que, aunque no siempre pueda estar físicamente contigo, nunca dejo de pensar en ti ni de quererte."], ["Prometo que cuando termine mi carrera y regrese vamos a salir a muchísimos lugares, vamos a comer cosas ricas, a reírnos de tonterías, a contarnos chismes, a hacer planes y a crear muchísimos recuerdos juntas. Quiero recuperar esos abrazos que dejamos de darnos y conocer a la personita en la que te estás convirtiendo. Quiero que tengas en mí no solamente una hermana mayor, sino también una mejor amiga, una confidente y alguien a quien puedas llamar a cualquier hora, sin importar lo que haya pasado. No tienes que esconderme tus errores, tus dudas ni tus problemas. No voy a dejar de quererte por ninguna de esas cosas.", "Y ahora que estás creciendo, quiero darte algunos consejitos que espero que guardes siempre en tu corazoncito."], ["Primero, nunca tengas prisa por crecer. Disfruta cada etapa, conoce cosas nuevas, equivócate, aprende y diviértete. No necesitas vivir experiencias para las que todavía no te sientes preparada solamente porque otras personas de tu edad ya lo hacen. Cada quien tiene su tiempo y no hay nada malo en ir despacito.", "Sé que en algún momento vas a enamorarte, vas a tener novios y quizá también te van a romper ese corazoncito de pollo. Cuando eso pase, quiero que recuerdes que el amor nunca debe hacerte sentir miedo, menospreciada o insuficiente. Nadie que te quiera de verdad te va a obligar a hacer algo que no quieres, te va a presionar para demostrarle tu amor o te hará sentir que tienes que cambiar para merecerlo. Cuídate mucho, escucha siempre lo que sientes y jamás permitas que alguien cruce tus límites. Tu cuerpo, tus decisiones y tus sentimientos merecen respeto. Nunca hagas nada por miedo a perder a alguien."], ["Y si algún día te rompen el corazón, siéntete libre de llorar, de estar triste y de tomarte tu tiempo para sanar. No tienes que fingir que estás bien. Puedes llamarme, contarme todo y llorar conmigo si lo necesitas. Tal vez no siempre tenga la solución, pero te prometo que voy a escucharte y que nunca tendrás que pasar por algo así sintiéndote solita. Y recuerda: que alguien no sepa quererte no significa que seas difícil de amar."], ["También quiero que tengas mucho cuidado con las amistades. No todas las personas que se acercan a ti tienen buenas intenciones, y eso está bien, porque con el tiempo vas a aprender a reconocer quiénes merecen estar en tu vida. Pero, por favor, nunca hagas cosas que sabes que están mal, que te incomodan o que pueden lastimarte solamente por encajar, tener amigos o evitar que alguien se aleje. Una amistad bonita no te exige que dejes de ser tú. Quien de verdad quiera estar contigo te va a respetar, te va a cuidar y se va a alegrar de verte crecer. Aprende a decir que no, aunque a alguien no le guste, y aléjate de las personas que no sepan respetarte.", "Nunca permitas que te traten como quieran. No tienes que aguantar groserías, humillaciones, burlas ni malos tratos para conservar a alguien en tu vida. Aprende a poner límites, a defender tus ideas y a reconocer cuándo algo no está bien. Ser buena persona no significa dejar que los demás hagan contigo lo que quieran. Puedes ser amable y tener un corazón bonito sin permitir que te lastimen."], ["También échale muchas ganas a la escuela, mi niña. Sé que estás en esa etapa en la que quizá estudiar no parece tan importante, pero créeme que es una herramienta que te va a abrir muchísimas puertas. Hazlo por ti, por tus sueños y por todas esas cosas que algún día quieras conseguir. No estudies solamente para que mamá y papá estén contentos o para evitar que te regañen. Hazlo porque quiero que tengas la libertad de elegir qué quieres hacer con tu vida, que puedas cumplir tus metas y que nunca sientas que tus posibilidades son pequeñas. Y si algo se te dificulta, no te sientas mal por pedir ayuda. No tienes que ser buena en todo ni aprender al mismo ritmo que los demás."], ["No dejes de hacer las cosas que te gustan por nadie. Sigue descubriendo tus talentos, tus pasatiempos, tus sueños y todo aquello que te hace feliz. No apagues tu personalidad para agradarle a alguien, no cambies tu forma de vestir, de hablar o de ser porque alguien te diga que no le gusta. Quiero que crezcas sintiéndote orgullosa de ti misma, que tengas confianza en tus capacidades y que nunca dejes de descubrir lo maravillosa que eres.", "Sé que a veces puede ser difícil convivir con mamá y que quizá no siempre entiendas algunas de las cosas que dice o hace. Recuerda que también está aprendiendo y que, aunque a veces no sepa expresar las cosas de la mejor manera, nos ama muchísimo. No te tomes a pecho todo lo que se dice durante un enojo, pero tampoco sientas que tienes que guardarte lo que te duele. Siempre puedes hablar, expresar cómo te sientes y pedir que te escuchen. Tus sentimientos también importan."], ["Y, por favor, nunca sientas que tienes que resolverlo todo sola. Si algo te da miedo, si alguien te hace sentir incómoda, si cometes un error o si simplemente tienes un día horrible, búscame. No importa qué tan grande o pequeño sea el problema, ni la hora que sea. Prefiero que me llames mil veces por algo que te preocupa a que te quedes callada por miedo a contarme. Jamás voy a pensar que eres una molestia.", "Mi Nampi, quiero que tengas una vida bonita, pero sobre todo quiero que tengas una vida en la que seas feliz contigo misma. Que aprendas a quererte, a cuidarte, a respetarte y a elegir lo que te haga bien. Que viajes, que conozcas lugares, que hagas amigas, que te enamores cuando quieras, que cumplas tus sueños, que te equivoques y vuelvas a intentarlo. Que nunca te falten motivos para reír y que, cuando las cosas no salgan como esperabas, recuerdes que siempre puedes comenzar de nuevo."], ["No sé si alguna vez te he dicho lo orgullosa que estoy de ti, pero lo estoy muchísimo. No solamente por tus logros, sino por cada pequeño paso que das, por las cosas que aprendes, por las dificultades que superas y por la personita en la que te estás convirtiendo. Me emociona pensar en todas las cosas bonitas que todavía te esperan y me hace muy feliz saber que tengo la oportunidad de verte crecer.", "Perdóname por las veces en las que no te hice sentir lo importante que eres para mí. Nunca fue porque no te quisiera, aunque entiendo que mis acciones pudieron hacerte sentir así. Si pudiera regresar el tiempo, te abrazaría muchísimo más y te recordaría todos los días que eres mi niña bonita. Pero como no puedo volver atrás, quiero aprovechar cada día que venga para demostrarte cuánto te amo."], ["Gracias por haber llegado a mi vida, por haberme convertido en hermana, por todas las risas, los recuerdos, los abrazos y hasta por esas pequeñas travesuras que seguramente algún día recordaremos y nos harán reír. Gracias por ser tú, por existir y por darme la dicha de crecer contigo.", "Feliz cumpleaños, mi bolita de pan. Espero que este nuevo añito esté lleno de momentos preciosos, aprendizajes, aventuras y muchísimo amor. Nunca olvides que tienes una familia que te ama con todo el corazón y una hermana que daría lo que fuera por verte feliz."], ["Eres y siempre serás mi primer bebé, mi amor chiquito, mi niña consentida y una de las personas más importantes de mi vida. No importa cuántos años cumplas, qué tan grande te hagas o cuántos cambios vivamos, para mí siempre vas a ser mi hermanita y siempre voy a querer cuidarte, abrazarte y verte sonreír.", "Si volviera a nacer, volvería a elegirte como mi hermana en todas y cada una de mis vidas. Y si algún día llegas a dudar de cuánto te amo, vuelve a leer esta carta y recuerda que hay una Eve que está infinitamente agradecida de tenerte como hermanita."], ["Te amo hoy, te amaré mañana y te voy a amar en todas las vidas que me toque vivir.", "Con todo mi amor,"], ["Tu hermana Eve. ❤️"]];
+const holder = document.getElementById('pages');
+const cover = document.getElementById('cover');
+const prev = document.getElementById('prev');
+const next = document.getElementById('next');
+const progress = document.getElementById('progress');
+const endCard = document.getElementById('endCard');
+let current = 0;
+pagesData.forEach((paragraphs, i) => {
+  const page = document.createElement('article');
+  page.className = 'page' + (i === 0 ? ' active' : '');
+  const cornerMarks = '<span class="corner tl">❧</span><span class="corner tr">❧</span><span class="corner bl">❧</span><span class="corner br">❧</span>';
+  const photo = `<figure class="photo-frame">
+    <!-- CAMBIA "foto-pagina-${i+1}.jpg" POR TU FOTO O GIF -->
+    <img src="foto-pagina-${i+1}.jpg" alt="Recuerdo especial" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+    <figcaption class="photo-hint" style="display:none">Tu foto aquí ♡</figcaption>
+    <figcaption class="photo-hint">un recuerdo bonito</figcaption>
+  </figure>`;
+  page.innerHTML = cornerMarks + paragraphs.map(() => '<p></p>').join('') + photo + '<span class="page-number">' + (i + 1) + '</span>';
+  page.querySelectorAll('p').forEach((p, j) => p.textContent = paragraphs[j]);
+  holder.appendChild(page);
+});
+const pageEls = [...document.querySelectorAll('.page')];
+function render(){
+  pageEls.forEach((p,i)=>p.classList.toggle('active',i===current));
+  endCard.classList.toggle('show', current===pagesData.length);
+  progress.textContent = current===pagesData.length ? '♡ Fin ♡' : `Página ${current+1} de ${pagesData.length}`;
+  prev.disabled = current===0;
+  next.disabled = current===pagesData.length;
+  next.textContent = current===pagesData.length-1 ? 'Terminar ♡' : 'Siguiente →';
+}
+document.getElementById('openBook').addEventListener('click',()=>{
+  cover.classList.add('open');
+  current=0;
+  render();
+});
+prev.addEventListener('click',()=>{if(current>0){current--;render();}});
+next.addEventListener('click',()=>{if(current<pagesData.length){current++;render();}});
+document.addEventListener('keydown',e=>{
+  if(!cover.classList.contains('open')) return;
+  if(e.key==='ArrowRight' && current<pagesData.length){current++;render();}
+  if(e.key==='ArrowLeft' && current>0){current--;render();}
+});
+</script>
+</body>
+</html>
